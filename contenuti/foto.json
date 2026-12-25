@@ -1,0 +1,74 @@
+{
+  "lavoro": {
+    "alt_it": "Un lavoratore svuota una cassetta d’uva durante la vendemmia",
+    "alt_ar": "عامل يفرغ صندوق عنب أثناء موسم القطاف",
+    "autore": "Anna.Massini",
+    "licenza": "CC BY 4.0",
+    "licenza_url": "https://creativecommons.org/licenses/by/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Grape_harvest_-_La_vendemmia.jpg"
+  },
+  "documenti": {
+    "alt_it": "Insegna di un ufficio postale di Poste Italiane",
+    "alt_ar": "لافتة مكتب بريد إيطالي (Poste Italiane)",
+    "autore": "Mattes",
+    "licenza": "CC BY-SA 3.0",
+    "licenza_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Poste_Italiane_-_sign.jpg"
+  },
+  "cittadinanza": {
+    "alt_it": "La bandiera italiana e quella europea sul Palazzo del Quirinale, a Roma",
+    "alt_ar": "العلمان الإيطالي والأوروبي فوق قصر كويرينالي في روما",
+    "autore": "Mattes",
+    "licenza": "CC BY-SA 3.0",
+    "licenza_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Flags_ontop_Palazzo_del_Quirinale_%28Rome%29.jpg"
+  },
+  "salute": {
+    "alt_it": "Uno stetoscopio appoggiato su un registro medico",
+    "alt_ar": "سماعة طبيب موضوعة على سجل طبي",
+    "autore": "DarkoStojanovic",
+    "licenza": "CC0",
+    "licenza_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Medical_Care.jpg"
+  },
+  "scuola": {
+    "alt_it": "Un’aula scolastica vuota con banchi, lavagna e piante",
+    "alt_ar": "قاعة دراسية فارغة فيها مقاعد وسبورة ونباتات",
+    "autore": "AKA MBG",
+    "licenza": "CC0",
+    "licenza_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Summer_empty_classroom%2C_blackboard_and_flowers_on_tables%2C_2023.jpg"
+  },
+  "casa": {
+    "alt_it": "Un palazzo di appartamenti a Milano, di sera",
+    "alt_ar": "مبنى سكني في ميلانو مساءً",
+    "autore": "Aktron",
+    "licenza": "CC BY 3.0",
+    "licenza_url": "https://creativecommons.org/licenses/by/3.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Mil%C3%A1n%2C_Porta_Genova%2C_rohov%C3%BD_d%C5%AFm.jpg"
+  },
+  "vita": {
+    "alt_it": "Un banco di frutta al mercato di Ballarò, a Palermo",
+    "alt_ar": "بسطة فواكه في سوق بالارو في باليرمو",
+    "autore": "Benjamín Núñez González",
+    "licenza": "CC BY-SA 4.0",
+    "licenza_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Ballar%C3%B2%2C_puesto_de_fruta%2C_Palermo%2C_Sicilia%2C_Italia%2C_2015.JPG"
+  },
+  "soldi": {
+    "alt_it": "Monete e banconote in euro",
+    "alt_ar": "عملات معدنية وأوراق نقدية باليورو",
+    "autore": "Avij",
+    "licenza": "uso libero concesso dall’autore",
+    "licenza_url": "https://commons.wikimedia.org/wiki/File:Euro_coins_and_banknotes.jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Euro_coins_and_banknotes.jpg"
+  },
+  "mazara": {
+    "alt_it": "Barche nel porto canale di Mazara del Vallo, in Sicilia",
+    "alt_ar": "قوارب في ميناء مازارا ديل فالو في صقلية",
+    "autore": "Civa61",
+    "licenza": "CC BY-SA 4.0",
+    "licenza_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Porto_canale_Mazara.jpg"
+  }
+}

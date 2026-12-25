@@ -3,6 +3,7 @@ data: 2026-12-25
 automatico: si
 evidenza: si
 tema: vita
+foto: soldi
 titolo_it: Assegno unico, quali permessi di soggiorno valgono
 titolo_ar: الإعانة العائلية الموحدة: ما تصاريح الإقامة المقبولة
 sommario_it: Chi può chiedere l'aiuto dell'INPS per i figli, quanto vale nel 2026 e perché la data del 30 giugno è importante.
