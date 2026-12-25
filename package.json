@@ -1,0 +1,1 @@
+{ "name": "straniero24", "private": true, "type": "module", "engines": { "node": ">=20" }, "scripts": { "build": "node costruisci.mjs", "nuovo": "node nuovo.mjs" } }

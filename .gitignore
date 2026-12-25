@@ -1,0 +1,4 @@
+dist/
+anteprima/
+node_modules/
+*.zip
