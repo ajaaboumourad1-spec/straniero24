@@ -11,6 +11,8 @@ Sito di notizie in italiano e arabo. Serve solo Node 20 o superiore, senza altre
 
 Un articolo con data futura esce da solo quel giorno, se il sito viene ricostruito ogni giorno (lo fa `.github/workflows/pubblica.yml`). `evidenza: si` mette l'articolo in apertura tra quelli dello stesso giorno.
 
+Con `automatico: si` nell'intestazione, l'articolo mostra l'avviso che è stato scritto con l'intelligenza artificiale e pubblicato senza revisione umana. Dopo averlo riletto, togli quella riga.
+
 ## Impostazioni
 
 In `config.json`: indirizzo del sito (`url`, necessario per sitemap e RSS), email, temi e agenda delle date.

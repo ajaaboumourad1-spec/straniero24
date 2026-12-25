@@ -16,9 +16,11 @@ const altra = l => (l === 'it' ? 'ar' : 'it');
 const dir = l => (l === 'ar' ? 'rtl' : 'ltr');
 
 const T = {
-  it: { salta: 'Vai al contenuto', cambia: 'العربية', leggi: 'Leggi l’articolo', agenda: 'Date da ricordare', ultimi: 'Ultimi articoli', cerca: 'Cerca negli articoli', vuoto: 'Nessun articolo trovato. Prova con un’altra parola.', due: 'Mostra anche l’arabo', uno: 'Mostra solo l’italiano', fonti: 'Fonti', nota: 'Informazioni generali, controllate alla data di pubblicazione. Non sostituiscono il parere di un avvocato, di un patronato o dell’ufficio competente.', altri: 'Leggi anche', chi: 'Chi siamo', privacy: 'Privacy e contatti', numeri: 'Numeri utili', menu: 'Temi', home: 'Prima pagina' },
-  ar: { salta: 'انتقل إلى المحتوى', cambia: 'Italiano', leggi: 'اقرأ المقال', agenda: 'مواعيد مهمة', ultimi: 'أحدث المقالات', cerca: 'ابحث في المقالات', vuoto: 'لم نجد أي مقال. جرّب كلمة أخرى.', due: 'أظهر النص الإيطالي أيضًا', uno: 'أظهر العربية فقط', fonti: 'المصادر', nota: 'معلومات عامة تم التحقق منها في تاريخ النشر، ولا تغني عن استشارة محامٍ أو مكتب مساعدة (patronato) أو الجهة المختصة.', altri: 'اقرأ أيضًا', chi: 'من نحن', privacy: 'الخصوصية والتواصل', numeri: 'أرقام مفيدة', menu: 'المواضيع', home: 'الصفحة الأولى' },
+  it: { salta: 'Vai al contenuto', cambia: 'العربية', leggi: 'Leggi l’articolo', agenda: 'Date da ricordare', ultimi: 'Ultimi articoli', cerca: 'Cerca negli articoli', vuoto: 'Nessun articolo trovato. Prova con un’altra parola.', due: 'Mostra anche l’arabo', uno: 'Mostra solo l’italiano', fonti: 'Fonti', nota: 'Informazioni generali, controllate alla data di pubblicazione. Non sostituiscono il parere di un avvocato, di un patronato o dell’ufficio competente.', auto: 'Articolo scritto con l’intelligenza artificiale e pubblicato in automatico, senza revisione umana. Prima di decidere, controlla le fonti qui sopra.', altri: 'Leggi anche', chi: 'Chi siamo', privacy: 'Privacy e contatti', numeri: 'Numeri utili', menu: 'Temi', home: 'Prima pagina' },
+  ar: { salta: 'انتقل إلى المحتوى', cambia: 'Italiano', leggi: 'اقرأ المقال', agenda: 'مواعيد مهمة', ultimi: 'أحدث المقالات', cerca: 'ابحث في المقالات', vuoto: 'لم نجد أي مقال. جرّب كلمة أخرى.', due: 'أظهر النص الإيطالي أيضًا', uno: 'أظهر العربية فقط', fonti: 'المصادر', nota: 'معلومات عامة تم التحقق منها في تاريخ النشر، ولا تغني عن استشارة محامٍ أو مكتب مساعدة (patronato) أو الجهة المختصة.', auto: 'كُتب هذا المقال بالذكاء الاصطناعي ونُشر تلقائيًا من دون مراجعة بشرية. راجع المصادر أعلاه قبل اتخاذ أي قرار.', altri: 'اقرأ أيضًا', chi: 'من نحن', privacy: 'الخصوصية والتواصل', numeri: 'أرقام مفيدة', menu: 'المواضيع', home: 'الصفحة الأولى' },
 };
+// Parte della nota che non vale per gli articoli automatici, non controllati da una persona
+const NOTA_CONTROLLO = { it: ', controllate alla data di pubblicazione', ar: ' تم التحقق منها في تاريخ النشر' };
 const NUMERI = [
   ['112', 'Emergenze', 'الطوارئ'],
   ['1522', 'Violenza e stalking, gratuito, 24 ore su 24', 'العنف والملاحقة، مجاني على مدار الساعة'],
@@ -110,7 +112,7 @@ function articolo(a, l) {
   const t = T[l], o = altra(l), altri = [...articoli.filter(x => x !== a && x.tema === a.tema), ...articoli.filter(x => x.tema !== a.tema)].slice(0, 3);
   return `<div class="in"><article><div class="testa"><p class="meta"><a href="${vai(l, 'tema-' + a.tema, l)}">${esc(cfg.temi[a.tema][l])}</a> · <time datetime="${a.data}">${data(a.data, l)}</time></p><h1>${esc(a['titolo_' + l])}</h1><p class="som">${esc(a['sommario_' + l])}</p><button type="button" class="btn fronte" aria-pressed="false" data-due="${t.due}" data-uno="${t.uno}">${t.due}</button></div>
 <div class="pezzo">${a[l].map((b, i) => `<div class="par"><div>${b.html}</div><div class="alt" lang="${o}" dir="${dir(o)}">${a[o][i].html}</div></div>`).join('\n')}</div>
-<div class="fonti"><h2>${t.fonti}</h2><ul>${a.fonti.map(f => `<li><a href="${esc(f.url)}" dir="auto">${esc(f.nome)}</a></li>`).join('')}</ul><p class="nota">${t.nota}</p></div></article>
+<div class="fonti"><h2>${t.fonti}</h2><ul>${a.fonti.map(f => `<li><a href="${esc(f.url)}" dir="auto">${esc(f.nome)}</a></li>`).join('')}</ul>${a.automatico === 'si' ? `<p class="auto">${t.auto}</p>` : ''}<p class="nota">${a.automatico === 'si' ? t.nota.replace(NOTA_CONTROLLO[l], '') : t.nota}</p></div></article>
 ${altri.length ? `<section class="altri"><h2>${t.altri}</h2>${lista(altri, l)}</section>` : ''}</div>`;
 }
 const chiSiamo = JSON.parse(readFileSync(join(RADICE, 'contenuti/chi-siamo.json'), 'utf8'));
