@@ -20,6 +20,10 @@ const T = {
   ar: { salta: 'انتقل إلى المحتوى', cambia: 'Italiano', leggi: 'اقرأ المقال', agenda: 'مواعيد مهمة', ultimi: 'أحدث المقالات', cerca: 'ابحث في المقالات', vuoto: 'لم نجد أي مقال. جرّب كلمة أخرى.', due: 'أظهر النص الإيطالي أيضًا', uno: 'أظهر العربية فقط', fonti: 'المصادر', nota: 'معلومات عامة تم التحقق منها في تاريخ النشر، ولا تغني عن استشارة محامٍ أو مكتب مساعدة (patronato) أو الجهة المختصة.', auto: 'كُتب هذا المقال بالذكاء الاصطناعي ونُشر تلقائيًا من دون مراجعة بشرية. راجع المصادر أعلاه قبل اتخاذ أي قرار.', foto: 'الصورة', crediti: 'حقوق الصور', creditiTesto: 'تم تصغير الصور وقصّها عند الحاجة. وهي توضح الموضوع ولا تُظهر الأشخاص الذين يتحدث عنهم المقال.', altri: 'اقرأ أيضًا', chi: 'من نحن', privacy: 'الخصوصية والتواصل', numeri: 'أرقام مفيدة', menu: 'المواضيع', home: 'الصفحة الأولى' },
 };
 // Parte della nota che non vale per gli articoli automatici, non controllati da una persona
+const SEO = {
+  it: { titolo: 'Straniero 24 | Permesso di soggiorno, lavoro e cittadinanza in Italia', desc: 'Notizie e guide per gli arabi in Italia, in italiano e in arabo: permesso di soggiorno, lavoro, cittadinanza, salute e scuola, con le fonti.', tema: t => `${t}: articoli e guide in italiano e in arabo per chi vive in Italia da straniero, con le fonti.` },
+  ar: { titolo: 'سترانييرو 24 | الإقامة والعمل والجنسية في إيطاليا بالعربية', desc: 'أخبار وأدلة للعرب في إيطاليا بالعربية والإيطالية: تصريح الإقامة والعمل والجنسية والصحة والمدرسة، مع المصادر.', tema: t => `${t}: مقالات وأدلة بالعربية والإيطالية للأجانب المقيمين في إيطاليا، مع المصادر.` },
+};
 const NOTA_CONTROLLO = { it: ', controllate alla data di pubblicazione', ar: ' تم التحقق منها في تاريخ النشر' };
 const NUMERI = [
   ['112', 'Emergenze', 'الطوارئ'],
@@ -66,6 +70,7 @@ function leggiArticolo(file) {
   }
   for (const k of ['titolo_it', 'titolo_ar', 'sommario_it', 'sommario_ar']) if (!a[k]) errore(`manca ${k}`);
   if (!dataValida(a.data)) errore('data non valida, usa AAAA-MM-GG');
+  if (a.aggiornato && !dataValida(a.aggiornato)) errore('aggiornato non valido, usa AAAA-MM-GG');
   if (!Object.hasOwn(cfg.temi, a.tema ?? '')) errore(`tema sconosciuto: ${a.tema}. Temi: ${Object.keys(cfg.temi).join(', ')}`);
   if (a.foto && !Object.hasOwn(FOTO, a.foto)) errore(`foto sconosciuta: ${a.foto}. Foto disponibili: ${Object.keys(FOTO).join(', ')}`);
   if (!a.fonti.length) errore('serve almeno una fonte');
@@ -143,12 +148,12 @@ const guscio = (l, pag, corpo) => {
 };
 
 const pagine = LINGUE.flatMap(l => [
-  { l, pag: 'index', titolo: cfg.nome[l], desc: cfg.motto[l], corpo: prima(l) },
+  { l, pag: 'index', titolo: SEO[l].titolo, desc: SEO[l].desc, corpo: prima(l) },
   ...articoli.map(a => ({ l, pag: a.slug, a, titolo: `${a['titolo_' + l]} | ${cfg.nome[l]}`, desc: a['sommario_' + l], corpo: articolo(a, l) })),
-  ...temi.map(x => ({ l, pag: 'tema-' + x, titolo: `${cfg.temi[x][l]} | ${cfg.nome[l]}`, desc: cfg.motto[l], corpo: `<div class="in"><div class="testa"><h1>${esc(cfg.temi[x][l])}</h1></div>${lista(articoli.filter(a => a.tema === x), l)}</div>` })),
-  { l, pag: 'chi-siamo', titolo: `${T[l].chi} | ${cfg.nome[l]}`, desc: cfg.motto[l], corpo: pagChi(l) },
-  { l, pag: 'crediti', titolo: `${T[l].crediti} | ${cfg.nome[l]}`, desc: cfg.motto[l], corpo: pagCrediti(l) },
-  ...(PRIVACY ? [{ l, pag: 'privacy', titolo: `${T[l].privacy} | ${cfg.nome[l]}`, desc: cfg.motto[l], corpo: pagPrivacy(l) }] : []),
+  ...temi.map(x => ({ l, pag: 'tema-' + x, titolo: `${cfg.temi[x][l]} | ${cfg.nome[l]}`, desc: SEO[l].tema(cfg.temi[x][l]), corpo: `<div class="in"><div class="testa"><h1>${esc(cfg.temi[x][l])}</h1></div>${lista(articoli.filter(a => a.tema === x), l)}</div>` })),
+  { l, pag: 'chi-siamo', titolo: `${T[l].chi} | ${cfg.nome[l]}`, desc: `${T[l].chi}. ${cfg.motto[l]}`, corpo: pagChi(l) },
+  { l, pag: 'crediti', titolo: `${T[l].crediti} | ${cfg.nome[l]}`, desc: `${T[l].crediti}. ${cfg.motto[l]}`, corpo: pagCrediti(l) },
+  ...(PRIVACY ? [{ l, pag: 'privacy', titolo: `${T[l].privacy} | ${cfg.nome[l]}`, desc: `${T[l].privacy}. ${cfg.motto[l]}`, corpo: pagPrivacy(l) }] : []),
 ]);
 
 rmSync(USCITA, { recursive: true, force: true });
@@ -164,18 +169,22 @@ ${pagine.map(p => `<div class="vista" data-v="${p.l}-${p.pag}" data-t="${esc(p.t
 } else {
   for (const p of pagine) {
     const file = `${p.l}/${p.pag}.html`, o = altra(p.l);
-    const seo = SITO ? `<link rel="canonical" href="${SITO}/${file}">${LINGUE.map(x => `<link rel="alternate" hreflang="${x}" href="${SITO}/${x}/${p.pag}.html">`).join('')}<link rel="alternate" type="application/rss+xml" title="${esc(cfg.nome[p.l])}" href="${SITO}/${p.l}/rss.xml"><meta property="og:url" content="${SITO}/${file}">` : '';
-    const ld = p.a ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: p.a['titolo_' + p.l], description: p.desc, datePublished: p.a.data, inLanguage: p.l, publisher: { '@type': 'Organization', name: cfg.nome.it } }).replace(/</g, '\\u003c')}</script>` : '';
+    const seo = SITO ? `<link rel="canonical" href="${SITO}/${file}">${LINGUE.map(x => `<link rel="alternate" hreflang="${x}" href="${SITO}/${x}/${p.pag}.html">`).join('')}<link rel="alternate" hreflang="x-default" href="${SITO}/it/${p.pag}.html"><meta property="og:site_name" content="${esc(cfg.nome[p.l])}"><meta property="og:locale" content="${p.l === 'ar' ? 'ar_AR' : 'it_IT'}"><link rel="alternate" type="application/rss+xml" title="${esc(cfg.nome[p.l])}" href="${SITO}/${p.l}/rss.xml"><meta property="og:url" content="${SITO}/${file}">` : '';
+    const editore = { '@type': 'Organization', name: cfg.nome.it, ...(SITO && { url: `${SITO}/it/index.html`, logo: `${SITO}/assets/icona-180.png` }) };
+    const dati = p.a ? [{ '@type': 'NewsArticle', headline: p.a['titolo_' + p.l], description: p.desc, datePublished: p.a.data, dateModified: p.a.aggiornato || p.a.data, inLanguage: p.l, articleSection: cfg.temi[p.a.tema][p.l], author: editore, publisher: editore, ...(SITO && { mainEntityOfPage: `${SITO}/${file}`, ...(fotoDi(p.a) && { image: [`${SITO}/assets/foto/${fotoDi(p.a)}-1280.webp`] }) }) },
+      ...(SITO ? [{ '@type': 'BreadcrumbList', itemListElement: [[cfg.nome[p.l], 'index'], [cfg.temi[p.a.tema][p.l], 'tema-' + p.a.tema], [p.a['titolo_' + p.l], p.pag]].map(([name, x], n) => ({ '@type': 'ListItem', position: n + 1, name, item: `${SITO}/${p.l}/${x}.html` })) }] : [])]
+      : p.pag === 'index' && SITO ? [{ '@type': 'WebSite', name: cfg.nome[p.l], alternateName: cfg.nome[altra(p.l)], url: `${SITO}/${file}`, inLanguage: p.l, publisher: editore }] : [];
+    const ld = dati.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': dati }).replace(/</g, '\\u003c')}</script>` : '';
     mkdirSync(join(USCITA, p.l), { recursive: true });
     writeFileSync(join(USCITA, file), `<!DOCTYPE html>
-<html lang="${p.l}" dir="${dir(p.l)}"><head>${base}<title>${esc(p.titolo)}</title><meta name="description" content="${esc(p.desc)}"><meta property="og:title" content="${esc(p.titolo)}"><meta property="og:description" content="${esc(p.desc)}"><meta property="og:type" content="${p.a ? 'article' : 'website'}">${SITO ? `<meta property="og:image" content="${SITO}/assets/foto/${(p.a && fotoDi(p.a)) || 'copertina'}-og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">` : ''}${seo}<link rel="stylesheet" href="../assets/stile.css">${ld}</head><body>
+<html lang="${p.l}" dir="${dir(p.l)}"><head>${base}<title>${esc(p.titolo)}</title><meta name="description" content="${esc(p.desc)}"><meta property="og:title" content="${esc(p.titolo)}"><meta property="og:description" content="${esc(p.desc)}"><meta property="og:type" content="${p.a ? 'article' : 'website'}">${SITO ? `<meta property="og:image" content="${SITO}/assets/foto/${(p.a && fotoDi(p.a)) || 'copertina'}-og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">` : ''}${seo}${cfg.google_verifica ? `<meta name="google-site-verification" content="${esc(cfg.google_verifica)}">` : ''}<link rel="icon" href="../assets/icona.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../assets/icona-180.png"><link rel="stylesheet" href="../assets/stile.css">${ld}</head><body>
 ${guscio(p.l, p.pag, p.corpo)}
 <script src="../assets/sito.js"></script></body></html>`);
   }
   writeFileSync(join(USCITA, 'index.html'), `<!DOCTYPE html>
-<html lang="it"><head>${base}<title>Straniero 24</title><script>location.replace(((navigator.language||'').startsWith('ar')?'ar':'it')+'/index.html')</script></head><body><p><a href="it/index.html">Italiano</a> · <a href="ar/index.html" lang="ar">العربية</a></p></body></html>`);
+<html lang="it"><head>${base}<title>Straniero 24</title>${cfg.google_verifica ? `<meta name="google-site-verification" content="${esc(cfg.google_verifica)}">` : ''}${SITO ? `<link rel="canonical" href="${SITO}/it/index.html">` : ''}<link rel="icon" href="assets/icona.svg" type="image/svg+xml"><script>location.replace(((navigator.language||'').startsWith('ar')?'ar':'it')+'/index.html')</script></head><body><p><a href="it/index.html">Italiano</a> · <a href="ar/index.html" lang="ar">العربية</a></p></body></html>`);
   if (SITO) {
-    writeFileSync(join(USCITA, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pagine.map(p => `<url><loc>${esc(`${SITO}/${p.l}/${p.pag}.html`)}</loc></url>`).join('')}</urlset>\n`);
+    writeFileSync(join(USCITA, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pagine.map(p => `<url><loc>${esc(`${SITO}/${p.l}/${p.pag}.html`)}</loc>${p.a ? `<lastmod>${p.a.aggiornato || p.a.data}</lastmod>` : ''}</url>`).join('')}</urlset>\n`);
     for (const l of LINGUE) writeFileSync(join(USCITA, l, 'rss.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${esc(cfg.nome[l])}</title><link>${SITO}/${l}/index.html</link><description>${esc(cfg.motto[l])}</description><language>${l}</language>${articoli.slice(0, 30).map(a => `<item><title>${esc(a['titolo_' + l])}</title><link>${SITO}/${l}/${a.slug}.html</link><guid>${SITO}/${l}/${a.slug}.html</guid><pubDate>${new Date(a.data + 'T06:00:00Z').toUTCString()}</pubDate><description>${esc(a['sommario_' + l])}</description></item>`).join('')}</channel></rss>\n`);
   } else console.warn('Nota: "url" è vuoto in config.json, quindi sitemap e RSS non sono stati creati.');
 }

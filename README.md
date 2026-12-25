@@ -13,6 +13,10 @@ Un articolo con data futura esce da solo quel giorno, se il sito viene ricostrui
 
 Con `automatico: si` nell'intestazione, l'articolo mostra l'avviso che è stato scritto con l'intelligenza artificiale e pubblicato senza revisione umana. Dopo averlo riletto, togli quella riga.
 
+## Google
+
+In `config.json`, `google_verifica` contiene il codice di Google Search Console. Se correggi un articolo già uscito, aggiungi `aggiornato: AAAA-MM-GG` nell'intestazione.
+
 ## Foto
 
 Ogni articolo usa la foto del suo tema. Per sceglierne un'altra scrivi `foto: nome` nell'intestazione, con un nome presente in `contenuti/foto.json`. Per aggiungere una foto servono autore, licenza e pagina di origine in quel file, più tre immagini in `assets/foto/`: `nome-1280.webp` (1280x800), `nome-640.webp` (640x400) e `nome-og.jpg` (1200x630). Usa solo foto tue o con licenza libera.
