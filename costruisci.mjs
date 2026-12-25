@@ -16,8 +16,8 @@ const altra = l => (l === 'it' ? 'ar' : 'it');
 const dir = l => (l === 'ar' ? 'rtl' : 'ltr');
 
 const T = {
-  it: { salta: 'Vai al contenuto', cambia: 'العربية', leggi: 'Leggi l’articolo', agenda: 'Date da ricordare', ultimi: 'Ultimi articoli', cerca: 'Cerca negli articoli', vuoto: 'Nessun articolo trovato. Prova con un’altra parola.', due: 'Mostra anche l’arabo', uno: 'Mostra solo l’italiano', fonti: 'Fonti', nota: 'Informazioni generali, controllate alla data di pubblicazione. Non sostituiscono il parere di un avvocato, di un patronato o dell’ufficio competente.', altri: 'Leggi anche', chi: 'Chi siamo', numeri: 'Numeri utili', menu: 'Temi', home: 'Prima pagina' },
-  ar: { salta: 'انتقل إلى المحتوى', cambia: 'Italiano', leggi: 'اقرأ المقال', agenda: 'مواعيد مهمة', ultimi: 'أحدث المقالات', cerca: 'ابحث في المقالات', vuoto: 'لم نجد أي مقال. جرّب كلمة أخرى.', due: 'أظهر النص الإيطالي أيضًا', uno: 'أظهر العربية فقط', fonti: 'المصادر', nota: 'معلومات عامة تم التحقق منها في تاريخ النشر، ولا تغني عن استشارة محامٍ أو مكتب مساعدة (patronato) أو الجهة المختصة.', altri: 'اقرأ أيضًا', chi: 'من نحن', numeri: 'أرقام مفيدة', menu: 'المواضيع', home: 'الصفحة الأولى' },
+  it: { salta: 'Vai al contenuto', cambia: 'العربية', leggi: 'Leggi l’articolo', agenda: 'Date da ricordare', ultimi: 'Ultimi articoli', cerca: 'Cerca negli articoli', vuoto: 'Nessun articolo trovato. Prova con un’altra parola.', due: 'Mostra anche l’arabo', uno: 'Mostra solo l’italiano', fonti: 'Fonti', nota: 'Informazioni generali, controllate alla data di pubblicazione. Non sostituiscono il parere di un avvocato, di un patronato o dell’ufficio competente.', altri: 'Leggi anche', chi: 'Chi siamo', privacy: 'Privacy e contatti', numeri: 'Numeri utili', menu: 'Temi', home: 'Prima pagina' },
+  ar: { salta: 'انتقل إلى المحتوى', cambia: 'Italiano', leggi: 'اقرأ المقال', agenda: 'مواعيد مهمة', ultimi: 'أحدث المقالات', cerca: 'ابحث في المقالات', vuoto: 'لم نجد أي مقال. جرّب كلمة أخرى.', due: 'أظهر النص الإيطالي أيضًا', uno: 'أظهر العربية فقط', fonti: 'المصادر', nota: 'معلومات عامة تم التحقق منها في تاريخ النشر، ولا تغني عن استشارة محامٍ أو مكتب مساعدة (patronato) أو الجهة المختصة.', altri: 'اقرأ أيضًا', chi: 'من نحن', privacy: 'الخصوصية والتواصل', numeri: 'أرقام مفيدة', menu: 'المواضيع', home: 'الصفحة الأولى' },
 };
 const NUMERI = [
   ['112', 'Emergenze', 'الطوارئ'],
@@ -45,7 +45,7 @@ function leggiArticolo(file) {
   const m = testo.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/) ?? errore('manca l’intestazione tra due righe ---');
   const a = { fonti: [], slug: file.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.md$/, '') };
   if (!/^[a-z0-9-]+$/.test(a.slug)) errore('nel nome usa solo lettere minuscole senza accenti, numeri e trattini');
-  if (a.slug === 'index' || a.slug === 'chi-siamo' || a.slug.startsWith('tema-')) errore('nome riservato, scegline un altro');
+  if (a.slug === 'index' || a.slug === 'chi-siamo' || a.slug === 'privacy' || a.slug.startsWith('tema-')) errore('nome riservato, scegline un altro');
   for (const riga of m[1].split('\n').filter(r => r.trim())) {
     const i = riga.indexOf(':');
     if (i < 0) errore(`riga non valida: ${riga}`);
@@ -116,13 +116,19 @@ ${altri.length ? `<section class="altri"><h2>${t.altri}</h2>${lista(altri, l)}</
 const chiSiamo = JSON.parse(readFileSync(join(RADICE, 'contenuti/chi-siamo.json'), 'utf8'));
 const pagChi = l => `<div class="in"><div class="prosa"><h1>${T[l].chi}</h1>${blocchi(chiSiamo[l].join('\n\n')).map(b => b.html).join('')}${cfg.email ? `<p><a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a></p>` : ''}</div></div>`;
 
+// La pagina privacy esce solo quando config.json contiene titolare ed email
+const PRIVACY = Boolean(cfg.titolare && cfg.email);
+const privacy = JSON.parse(readFileSync(join(RADICE, 'contenuti/privacy.json'), 'utf8'));
+const pagPrivacy = l => `<div class="in"><div class="prosa"><h1>${T[l].privacy}</h1>${blocchi(privacy[l].join('\n\n').replaceAll('{titolare}', () => cfg.titolare).replaceAll('{email}', () => cfg.email)).map(b => b.html).join('')}</div></div>`;
+if (!PRIVACY) console.warn('Nota: mancano "titolare" o "email" in config.json, quindi la pagina privacy non viene pubblicata.');
+
 const nomeHtml = l => esc(cfg.nome[l]).replace(/ 24$/, ' <b>24</b>');
 const guscio = (l, pag, corpo) => {
   const t = T[l], o = altra(l), voce = (p, n) => `<a href="${vai(l, p, l)}"${p === pag ? ' aria-current="page"' : ''}>${n}</a>`;
   return `<a class="salta" href="#${ANTEPRIMA ? `${l}-${pag}` : 'contenuto'}">${t.salta}</a>
 <header><div class="in"><a class="logo" href="${vai(l, 'index', l)}">${nomeHtml(l)}</a><nav aria-label="${t.menu}">${temi.map(x => voce('tema-' + x, esc(cfg.temi[x][l]))).join('')}${voce('chi-siamo', t.chi)}</nav><a class="lang" lang="${o}" hreflang="${o}" href="${vai(o, pag, l)}">${t.cambia}</a></div></header>
 <main${ANTEPRIMA ? '' : ' id="contenuto"'}>${corpo}</main>
-<footer><div class="in"><div><a class="logo" href="${vai(l, 'index', l)}">${nomeHtml(l)}</a><p>${esc(cfg.motto[l])}</p></div><div><h2>${t.numeri}</h2><ul>${NUMERI.map(n => `<li><b class="n" dir="ltr">${n[0]}</b><span>${n[l === 'it' ? 1 : 2]}</span></li>`).join('')}</ul></div><div><h2>${t.menu}</h2><ul>${temi.map(x => `<li>${voce('tema-' + x, esc(cfg.temi[x][l]))}</li>`).join('')}<li>${voce('chi-siamo', t.chi)}</li></ul></div></div></footer>`;
+<footer><div class="in"><div><a class="logo" href="${vai(l, 'index', l)}">${nomeHtml(l)}</a><p>${esc(cfg.motto[l])}</p></div><div><h2>${t.numeri}</h2><ul>${NUMERI.map(n => `<li><b class="n" dir="ltr">${n[0]}</b><span>${n[l === 'it' ? 1 : 2]}</span></li>`).join('')}</ul></div><div><h2>${t.menu}</h2><ul>${temi.map(x => `<li>${voce('tema-' + x, esc(cfg.temi[x][l]))}</li>`).join('')}<li>${voce('chi-siamo', t.chi)}</li>${PRIVACY ? `<li>${voce('privacy', t.privacy)}</li>` : ''}</ul></div></div></footer>`;
 };
 
 const pagine = LINGUE.flatMap(l => [
@@ -130,6 +136,7 @@ const pagine = LINGUE.flatMap(l => [
   ...articoli.map(a => ({ l, pag: a.slug, a, titolo: `${a['titolo_' + l]} | ${cfg.nome[l]}`, desc: a['sommario_' + l], corpo: articolo(a, l) })),
   ...temi.map(x => ({ l, pag: 'tema-' + x, titolo: `${cfg.temi[x][l]} | ${cfg.nome[l]}`, desc: cfg.motto[l], corpo: `<div class="in"><div class="testa"><h1>${esc(cfg.temi[x][l])}</h1></div>${lista(articoli.filter(a => a.tema === x), l)}</div>` })),
   { l, pag: 'chi-siamo', titolo: `${T[l].chi} | ${cfg.nome[l]}`, desc: cfg.motto[l], corpo: pagChi(l) },
+  ...(PRIVACY ? [{ l, pag: 'privacy', titolo: `${T[l].privacy} | ${cfg.nome[l]}`, desc: cfg.motto[l], corpo: pagPrivacy(l) }] : []),
 ]);
 
 rmSync(USCITA, { recursive: true, force: true });

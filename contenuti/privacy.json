@@ -1,0 +1,36 @@
+{
+  "it": [
+    "Questa pagina spiega quali dati personali tratta Straniero 24 e perché. Ultimo aggiornamento: 25 dicembre 2026.",
+    "## Chi è responsabile dei dati",
+    "Il titolare del trattamento è **{titolare}**. Per qualsiasi domanda sui tuoi dati scrivi a **{email}**.",
+    "## Che cosa non facciamo",
+    "- Non usiamo cookie, né di profilazione né statistici.\n- Non mostriamo pubblicità e non seguiamo la tua navigazione.\n- Non chiediamo registrazione e non vendiamo dati.",
+    "## Quando visiti il sito",
+    "Il sito è ospitato su GitHub Pages, un servizio di GitHub, Inc. (Stati Uniti). Per ragioni di sicurezza GitHub registra l'indirizzo IP di chi visita il sito. Noi non vediamo questi registri. La base giuridica è il legittimo interesse a offrire un sito sicuro e funzionante. I dati possono essere trattati negli Stati Uniti: i dettagli e le garanzie sono nell'[informativa di GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).",
+    "## La scelta del testo a fronte",
+    "Se attivi la lettura in due lingue, il tuo browser ricorda la scelta. L'informazione resta sul tuo dispositivo, non arriva a noi e puoi cancellarla dalle impostazioni del browser.",
+    "## Se ci scrivi",
+    "Usiamo il tuo indirizzo e il contenuto del messaggio solo per risponderti. Li cancelliamo entro 12 mesi dall'ultima risposta, salvo obblighi di legge. **Non inviarci documenti**, numeri di permesso o informazioni sulla salute: non ci servono e non gestiamo pratiche.",
+    "## Link ad altri siti",
+    "Gli articoli contengono link a siti esterni, per esempio quelli dei ministeri. Su quei siti valgono le loro regole.",
+    "## I tuoi diritti",
+    "Puoi chiedere di vedere, correggere o cancellare i tuoi dati, di limitarne l'uso o di opporti. Se pensi che i tuoi diritti non siano rispettati, puoi fare reclamo al [Garante per la protezione dei dati personali](https://www.garanteprivacy.it)."
+  ],
+  "ar": [
+    "توضح هذه الصفحة ما البيانات الشخصية التي يعالجها موقع سترانييرو 24 ولماذا. آخر تحديث: 25 ديسمبر 2026.",
+    "## من المسؤول عن البيانات",
+    "المسؤول عن معالجة البيانات هو **{titolare}**. لأي سؤال حول بياناتك راسلنا على **{email}**.",
+    "## ما لا نفعله",
+    "- لا نستخدم ملفات تعريف الارتباط (cookies)، لا للتتبع ولا للإحصاء.\n- لا نعرض إعلانات ولا نتتبع تصفحك.\n- لا نطلب التسجيل ولا نبيع البيانات.",
+    "## عندما تزور الموقع",
+    "الموقع مستضاف على GitHub Pages، وهي خدمة من شركة GitHub, Inc. في الولايات المتحدة. لأسباب أمنية تسجّل GitHub عنوان IP لمن يزور الموقع. نحن لا نطّلع على هذه السجلات. الأساس القانوني هو المصلحة المشروعة في توفير موقع آمن يعمل جيدًا. قد تُعالَج البيانات في الولايات المتحدة: التفاصيل والضمانات موجودة في [سياسة الخصوصية لدى GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).",
+    "## اختيار القراءة بلغتين",
+    "إذا فعّلت القراءة بلغتين، يتذكر متصفحك اختيارك. تبقى هذه المعلومة على جهازك ولا تصل إلينا، ويمكنك حذفها من إعدادات المتصفح.",
+    "## إذا راسلتنا",
+    "نستخدم عنوانك ومحتوى رسالتك للرد عليك فقط. ونحذفهما خلال 12 شهرًا من آخر رد، ما لم يفرض القانون غير ذلك. **لا ترسل إلينا وثائق** أو أرقام تصاريح إقامة أو معلومات صحية: لا نحتاج إليها ولا نتولى المعاملات.",
+    "## روابط إلى مواقع أخرى",
+    "تحتوي المقالات على روابط إلى مواقع خارجية، مثل مواقع الوزارات. وتسري على تلك المواقع قواعدها الخاصة.",
+    "## حقوقك",
+    "يمكنك أن تطلب الاطلاع على بياناتك أو تصحيحها أو حذفها، أو تقييد استخدامها، أو الاعتراض عليه. وإذا رأيت أن حقوقك لم تُحترم، يمكنك تقديم شكوى إلى [الهيئة الإيطالية لحماية البيانات الشخصية](https://www.garanteprivacy.it)."
+  ]
+}
