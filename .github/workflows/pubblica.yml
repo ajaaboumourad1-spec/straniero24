@@ -1,6 +1,5 @@
 # Pubblica su GitHub Pages a ogni modifica e ogni mattina, così escono gli articoli programmati.
-# Resta spento finché nel repository non esiste la variabile PUBBLICA con valore "si"
-# (Settings > Secrets and variables > Actions > Variables).
+# Finché il repository è privato non pubblica nulla.
 name: Pubblica il sito
 on:
   push:
@@ -16,7 +15,7 @@ concurrency:
   group: pages
 jobs:
   pubblica:
-    if: vars.PUBBLICA == 'si'
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages

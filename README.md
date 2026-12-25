@@ -17,8 +17,8 @@ In `config.json`: indirizzo del sito (`url`, necessario per sitemap e RSS), emai
 
 ## Prima di andare online
 
-- Su GitHub: rendi pubblico il repository (o usa un piano a pagamento), scegli "GitHub Actions" in Settings > Pages e crea la variabile `PUBBLICA` con valore `si` in Settings > Secrets and variables > Actions > Variables. Finché manca, la pubblicazione è spenta.
-- Compra il dominio e scrivi l'indirizzo in `config.json`.
+- Su GitHub: rendi pubblico il repository e scegli "GitHub Actions" in Settings > Pages. Finché il repository è privato, la pubblicazione è spenta.
+- Se compri un dominio, scrivi il nuovo indirizzo in `config.json`.
 - Aggiungi email di contatto, informativa privacy e dati del titolare.
 - Fai rileggere i testi arabi a una persona madrelingua.
 - Chiedi a un consulente se serve registrare la testata in tribunale: una pubblicazione periodica regolare può richiederlo.
