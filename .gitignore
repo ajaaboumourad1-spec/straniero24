@@ -2,3 +2,5 @@ dist/
 anteprima/
 node_modules/
 *.zip
+# Bozze non ancora approvate: restano fuori dal repository pubblico
+contenuti/articoli/_*
